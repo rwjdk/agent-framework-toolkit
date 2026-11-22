@@ -3,27 +3,27 @@
 [![Libraries.io dependency status for GitHub repo](https://img.shields.io/librariesio/github/rwjdk/agent-framework-toolkit?style=for-the-badge)](https://github.com/rwjdk/agent-framework-toolkit/network/dependencies)
 
 # Agent Framework Toolkit
-### Welcome to Agent Framework Toolkit; An opinionated C# Wrapper for [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) that makes life easier
+### Welcome to Agent Framework Toolkit, an opinionated C# wrapper for [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) that makes life easier
 
-When using the Microsoft Agent Framework, it is very simple, as long as you do not need to do anything advanced. So setting things like 'model', 'instructions', and 'tools' is a breeze.
+Using Microsoft Agent Framework is very simple as long as you do not need to do anything advanced. Setting things like 'model', 'instructions', and 'tools' is a breeze.
 But the second you need to do something slightly more advanced, you end up with questions:
 
-- How to work with Anthropic's Claude? 
+- How do you work with Anthropic's Claude?
 - How do you set the reasoning effort in OpenAI or Google? 
-- How do you add Tool Calling Middleware?
-- How do you create Tools from a class or MCP Server?
+- How do you add tool-calling middleware?
+- How do you create tools from a class or MCP server?
 - How do you expose AgentSkills as tools?
 - How do you run OpenAI or Azure OpenAI batch jobs?
 
 Things like the above, while doable, are very cumbersome and are not discoverable in Microsoft Agent Framework, as it has decided to be very generic.
 
-Agent Framework Toolkit resolves these issues by offering Provider-specific wrappers around Microsoft Agent Framework that are tailored to the specific provider while keeping 100% compatibility with the rest of Microsoft Agent Framework. The result is less code and much easier code for you to write.
+Agent Framework Toolkit resolves these issues by offering provider-specific wrappers around Microsoft Agent Framework that are tailored to each provider while maintaining 100% compatibility with the rest of Microsoft Agent Framework. The result is less code that is much easier for you to write.
 
 ![With and Without Agent Framework Toolkit](https://i.imgur.com/NN18Ets.png)
 *The above sample shows how the code looks with and without the Agent Framework Toolkit. You can get more details in [this video](https://youtu.be/OWjy4vkj-8o).*
 
 ## Supported Providers
-The following providers are currently supported (check out the individual READMEs for details and samples)
+The following providers are currently supported (check out the individual READMEs for details and samples):
 
 | Provider | Supported Features |   |  |
 |---|---|---|--|
@@ -42,7 +42,7 @@ The following providers are currently supported (check out the individual README
 | **OpenRouter** | `AgentFactory`, `AIToolsFactory`, `EmbeddingFactory` | [![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentFrameworkToolkit.OpenRouter) | [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/agent-framework-toolkit/tree/main/src/AgentFrameworkToolkit.OpenRouter/README.md) |
 | **XAI (Grok)** | `AgentFactory`, `AIToolsFactory` | [![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentFrameworkToolkit.XAI) | [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/agent-framework-toolkit/tree/main/src/AgentFrameworkToolkit.XAI/README.md) |
 
-> Tip: For other OpenAI-based providers, you can use the OpenAI Package and provide a custom endpoint
+> Tip: For other OpenAI-based providers, you can use the OpenAI package and provide a custom endpoint.
 
 ## Additional Packages
 
@@ -53,7 +53,7 @@ The following providers are currently supported (check out the individual README
 | **AgentSkillsDotNet** | Load AgentSkills and expose them as tools or instructions | [![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentSkillsDotNet) | [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/agent-framework-toolkit/tree/main/src/AgentSkillsDotNet/README.md) |
 
 ## Code sample (AgentFactory)
-> using Azure OpenAI, easily setting Reasoning Effort and Tool Calling Middleware (see individual Provider README for detailed examples)
+> Using Azure OpenAI to easily set reasoning effort and tool-calling middleware (see the individual provider READMEs for detailed examples).
 
 ```cs
 AzureOpenAIAgentFactory agentFactory = new("<endpoint>", "<apiKey>");
@@ -66,14 +66,14 @@ AzureOpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
     RawToolCallDetails = details => { Console.WriteLine(details.ToString()); }
 });
 
-string question = "What is the Weather like in Paris";
+string question = "What is the weather like in Paris?";
 ChatClientAgentResponse<WeatherReport> response = await agent.RunAsync<WeatherReport>(question);
 WeatherReport weatherReport = response.Result;
 ```
 
 ## Code sample (AIToolsFactory)
 ```cs
-//1. Make your tool-class and add [AITool] attributes
+// 1. Create your tool class and add [AITool] attributes.
 
 public class MyTools
 {
@@ -90,10 +90,10 @@ public class MyTools
     }
 }
 
-//2. Get your tool by either instance or Type (if no constructor dependencies)
+// 2. Get your tools using either an instance or a type (if there are no constructor dependencies).
 
 IList<AITool> tools = aiToolsFactory.GetTools(typeof(MyTools));
-//or
+// Or:
 IList<AITool> tools = aiToolsFactory.GetTools(new MyTools());
 ```
 
@@ -160,7 +160,7 @@ ChatBatchRun run = await batchRunner.RunChatBatchAsync(
     ]);
 ```
 
-## Code sample (Codex Harnes Automation)
+## Code sample (Codex Harness Automation)
 
 ```csharp
 using AgentFrameworkToolkit.Codex;
