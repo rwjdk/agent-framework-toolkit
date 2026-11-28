@@ -66,10 +66,8 @@ public class AzureOpenAIDecisionFactoryLiveTests
     private static AzureOpenAIDecisionFactory CreateFactory(bool useRbac)
     {
         IConfigurationRoot configuration = new ConfigurationBuilder().AddUserSecrets<SecretsManager>().Build();
-        string? endpoint = configuration["AzureDecisionEndpoint"];
-        string? deployment = configuration["AzureDecisionDeployment"];
-        Assert.False(string.IsNullOrWhiteSpace(endpoint), "Configure AzureDecisionEndpoint with the Foundry resource endpoint in shared .NET user-secrets.");
-        Assert.False(string.IsNullOrWhiteSpace(deployment), "Configure AzureDecisionDeployment with the deployed decision model name in shared .NET user-secrets.");
+        string? endpoint = configuration["AzureOpenAiEndpoint"];
+        Assert.False(string.IsNullOrWhiteSpace(endpoint), "Configure AzureOpenAiEndpoint with the Foundry resource endpoint in shared .NET user-secrets.");
         AzureOpenAIConnection connection;
         if (useRbac)
         {
@@ -77,12 +75,12 @@ public class AzureOpenAIDecisionFactoryLiveTests
         }
         else
         {
-            string? apiKey = configuration["AzureDecisionApiKey"];
-            Assert.False(string.IsNullOrWhiteSpace(apiKey), "Configure AzureDecisionApiKey in shared .NET user-secrets for API-key live tests.");
+            string? apiKey = configuration["AzureOpenAiKey"];
+            Assert.False(string.IsNullOrWhiteSpace(apiKey), "Configure AzureOpenAiKey in shared .NET user-secrets for API-key live tests.");
             connection = new(endpoint!, apiKey!);
         }
         connection.NetworkTimeout = TimeSpan.FromSeconds(60);
-        return new(connection, DecisionProtocol.Jev, deployment!);
+        return new(connection, DecisionProtocol.Jev, "Decision-1.1");
     }
 
     public class SupportDecision

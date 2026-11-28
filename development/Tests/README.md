@@ -10,15 +10,10 @@ Run the unit tests with:
 dotnet test development/Tests/Tests.csproj --configuration Release --filter FullyQualifiedName~AzureOpenAIDecisionFactoryTests
 ```
 
-The live tests read `AzureDecisionEndpoint`, `AzureDecisionDeployment`, and
-`AzureDecisionApiKey` from the shared .NET User Secrets store used by
-`development/Secrets/Secrets.csproj`:
-
-```powershell
-dotnet user-secrets set "AzureDecisionEndpoint" "https://YOUR_RESOURCE.services.ai.azure.com" --project development/Secrets/Secrets.csproj
-dotnet user-secrets set "AzureDecisionDeployment" "Decision-1" --project development/Secrets/Secrets.csproj
-dotnet user-secrets set "AzureDecisionApiKey" "YOUR_API_KEY" --project development/Secrets/Secrets.csproj
-```
+The Decision live tests reuse `AzureOpenAiEndpoint` and `AzureOpenAiKey` from
+the shared .NET User Secrets store. Set the endpoint to the Foundry resource
+URL (`https://YOUR_RESOURCE.services.ai.azure.com`). The tests use the
+`Decision-1.1` deployment.
 
 Sign in with Azure CLI for RBAC access. Run all four live cases, covering API-key
 and RBAC authentication, with:

@@ -74,7 +74,7 @@ public sealed class MicrosoftFoundryTests : TestsBase
             {
                 Options = new ImageGenerationOptions
                 {
-                    ModelId = "gpt-image-1",
+                    ModelId = "gpt-image-2",
                     MediaType = "image/png"
                 }
             }]
