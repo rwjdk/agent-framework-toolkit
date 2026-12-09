@@ -59,7 +59,7 @@ mkdir src/AgentFrameworkToolkit.<Provider>
 ```
 
 **Important repo conventions (don’t fight the build system):**
-- `src/*` projects inherit defaults from `Directory.Build.props` (currently `net8.0`).
+- `src/*` projects inherit defaults from `Directory.Build.props` (currently `net10.0`).
 - NuGet packaging defaults are imported via `nuget-package.props` in each `src/*` `.csproj`.
 - Central package versions are in `Directory.Packages.props` (no versions in `.csproj`).
 

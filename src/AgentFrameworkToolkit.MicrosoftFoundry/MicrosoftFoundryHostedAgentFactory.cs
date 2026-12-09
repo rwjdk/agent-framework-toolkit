@@ -6,6 +6,7 @@ using Microsoft.Agents.AI;
 using OpenAI.Responses;
 using System.ClientModel;
 #pragma warning disable OPENAI001
+#pragma warning disable AAIP002
 
 namespace AgentFrameworkToolkit.MicrosoftFoundry;
 

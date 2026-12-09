@@ -1,9 +1,14 @@
 # Changelog - Agent Framework Toolkit
 
-## Unreleased
+## Version 1.29.0 (9th of December 2026)
+- [BREAKING] Agent Framework Toolkit now requires .NET 10 or later because Microsoft ended support for .NET 8 on November 10, 2026.
+- Updated Agent Framework from 1.28.0 to 1.29.0
+- Updated all NuGet packages to the latest
 - Added the latest stable model names for Anthropic, Google, OpenAI, and their OpenRouter equivalents.
 - Added inline image input for Microsoft-Decision-1.1 deployments on Azure.
 - Added experimental inline PNG and JPEG input for Jev decisions.
+
+---
 
 ## Version 1.28.2 (12th of November 2026)
 - Reverted the unintended 1.28.1 changes to restore the exact code from 1.28.0.
