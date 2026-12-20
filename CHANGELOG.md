@@ -1,5 +1,10 @@
 # Changelog - Agent Framework Toolkit
 
+## Version 1.29.1 (20th of December 2026)
+- Anthropic agents now use the SDK's native structured output support, including schemas with no required properties.
+
+---
+
 ## Version 1.29.0 (9th of December 2026)
 - [BREAKING] Agent Framework Toolkit now requires .NET 10 or later because Microsoft ended support for .NET 8 on November 10, 2026.
 - Updated Agent Framework from 1.28.0 to 1.29.0

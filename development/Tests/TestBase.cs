@@ -265,7 +265,7 @@ public abstract class TestsBase
             case AgentProvider.Anthropic:
             {
                 AnthropicAgentFactory factory = new(secrets.AnthropicApiKey);
-                string model = AnthropicChatModels.ClaudeHaiku45;
+                string model = AnthropicChatModels.ClaudeHaiku55;
                 return scenario switch
                 {
                     AgentScenario.Simple => factory.CreateAgent(model, 2000, TestInstructions, TestName, tools),
@@ -566,7 +566,8 @@ public abstract class TestsBase
                 MaxOutputTokens = 2000,
                 Tools = tools,
                 Instructions = TestInstructions,
-                BudgetTokens = 1024,
+                UseAdaptiveThinking = true,
+                Effort = global::Anthropic.Models.Messages.Effort.Low,
                 LoggerFactory = testLogger,
                 Services = serviceProvider,
                 // ReSharper disable once ParameterOnlyUsedForPreconditionCheck.Local
@@ -574,7 +575,8 @@ public abstract class TestsBase
                 {
                     Assert.Contains(model, details.RequestData);
                     Assert.Contains("\"max_tokens\": 2000", details.RequestData);
-                    Assert.Contains("\"budget_tokens\": 1024", details.RequestData);
+                    Assert.Contains("\"type\": \"adaptive\"", details.RequestData);
+                    Assert.Contains("\"effort\": \"low\"", details.RequestData);
                     Assert.Contains(TestInstructions, details.RequestData);
                     Assert.Contains($"\"model\": \"{model}\"", details.RequestData);
                     foreach (AITool tool in tools)
